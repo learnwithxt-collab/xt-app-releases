@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>XT Mesh Lab</title>
+<link rel="stylesheet" href="mesh.css">
+<script src="mesh-qr.js" defer></script>
+<script src="mesh.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row"><strong>XT <span>Mesh Lab</span></strong><button id="leave" hidden>Leave lab</button><small id="beta">WEB TRIAL</small></div></header>
+<main class="wrap">
+<section id="start" class="grid">
+  <article>
+    <small>LOCAL WI-FI</small>
+    <h1>Try a test network</h1>
+    <p>Two devices can chat. Add a third to send a message through another browser. Keep the pages open. Each direct pair needs a shared network. The lab cannot turn on Bluetooth or create a hotspot.</p>
+    <form id="enter">
+      <label for="alias">Test name for this device</label>
+      <input id="alias" maxlength="16" required autocomplete="off" placeholder="e.g. Tablet">
+      <button class="primary wide">Enter lab</button>
+    </form>
+    <p id="error" role="alert"></p>
+  </article>
+  <article class="dark">
+    <small>EXAMPLE ROUTE</small>
+    <svg viewBox="0 0 340 166" aria-label="Example message from laptop via tablet to phone">
+      <path d="M43 112 170 33 297 112" class="flow"/>
+      <circle cx="43" cy="112" r="20"/><circle cx="170" cy="33" r="20"/><circle cx="297" cy="112" r="20"/>
+      <text x="43" y="117">A</text><text x="170" y="38">B</text><text x="297" y="117">C</text>
+      <text x="43" y="155">Laptop</text><text x="170" y="80">Tablet</text><text x="297" y="155">Phone</text>
+    </svg>
+    <h2>One relay, two hops</h2>
+    <p>Joining lets this tab forward other participants’ test messages. Anyone on the route can read them.</p>
+  </article>
+</section>
+<section id="room" hidden>
+  <div class="row heading"><div><small>YOUR DEVICE</small><h1 id="me"></h1></div><button id="tab">Add a test tab ↗</button></div>
+  <details id="setup">
+    <summary>Pair another phone or computer</summary>
+    <p>Only exchange codes in private with someone you trust. Codes contain network connection details. Use a fresh invitation for each device. Offline, scan the QR with your phone camera and copy the text into the other tab.</p>
+    <div class="row"><button id="create">Make invitation</button><button id="cancel" hidden>Cancel pairing</button></div>
+    <div id="output" hidden>
+      <label for="code" id="codeLabel">Your invitation</label>
+      <textarea id="code" readonly rows="2" spellcheck="false"></textarea>
+      <canvas hidden id="qr" aria-label="Pairing code"></canvas>
+      <button id="copy">Copy code</button>
+    </div>
+    <form id="accept">
+      <label id="pasteLabel" for="paste">Or paste an invitation here</label>
+      <textarea id="paste" maxlength="24000" required spellcheck="false" autocapitalize="off" autocomplete="off" rows="2"></textarea>
+      <button id="apply" class="primary">Make reply</button>
+    </form>
+    <p id="pairInfo" role="status">Send your invitation to the second device. Paste its reply here to connect.</p>
+  </details>
+  <div class="grid">
+    <article class="dark">
+      <h2>Live network</h2>
+      <svg id="map" viewBox="0 0 360 245" aria-label="Device connections"></svg>
+      <div class="row stats"><div><b id="direct">0</b>Direct</div><div><b id="forwarded">0</b>Forwarded</div><div><b id="lag">–</b>Round trip</div></div>
+    </article>
+    <article>
+      <h2>Test a route</h2>
+      <p id="hint">Pair another device above or add a test tab. Add two peers to try a relay.</p>
+      <fieldset id="tools" disabled>
+        <label for="dest">Destination</label><select id="dest"></select>
+        <label for="via">Route</label><select id="via"></select>
+        <div class="row buttons"><button id="ping">Send ping</button><button id="block">Block direct</button></div>
+        <form id="send">
+          <label for="message">Test message</label>
+          <div class="row"><input id="message" maxlength="240" required placeholder="Say hello…" autocomplete="off"><button id="submit" class="primary">Send</button></div>
+        </form>
+      </fieldset>
+      <p id="path" role="status"></p>
+    </article>
+  </div>
+  <article class="history"><div class="row"><h2>Activity &amp; chat</h2><button id="clear">Clear</button></div><ol id="events" aria-live="polite"></ol></article>
+</section>
+<footer>Use test data only. Keep pupil, payment and emergency information out of the lab. Names are unverified. No chat history is saved by XT.</footer>
+</main></body></html>
